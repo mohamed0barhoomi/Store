@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import "./store.css"
 import { useDispatch } from 'react-redux'
-import { search } from './redux/action/Reducer'
+import { categorique, search, start_panel } from './redux/action/Reducer'
 const Navb_prod = () => {
   const [showCategories, setShowCategories] = useState(false)
 
@@ -28,14 +28,20 @@ const Navb_prod = () => {
           {showCategories && (
             <ul className="categories_menu">
               {categories.map((item) => (
-                <li key={item} onClick={() => setShowCategories(false)}>
+                <li
+                  key={item}
+                  onClick={() => {
+                    dispatch(categorique(item))
+                    setShowCategories(false)
+                  }}
+                >
                   {item}
                 </li>
               ))}
             </ul>
           )}
         </div>
-        <button>panel</button>
+       <Link to="/panel"><button onClick={() => dispatch(start_panel())}><img src="panier1.png" alt="" width={"35px"} height={"30px"}/></button></Link>
       </div>
       <div className="second_btn">
         <input

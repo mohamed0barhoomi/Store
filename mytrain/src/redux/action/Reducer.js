@@ -3,16 +3,13 @@ import axios from "axios"
 import { useEffect, useState } from "react"
 
 
-// const [data,setData]=useState([])
-// useEffect(()=>{
-//     axios.get("https://fakestoreapi.com/products").then((elem)=>{setData(elem.data)}).then((elem)=>{console.error(elem)})
-//   },[])
-
-
-
 export const fonction = createSlice({
     name: "produit",
-    initialState: { data: [], search: null, panel: [], categ: [] },
+    initialState: { data: [],
+         search: null,
+          panel: [],
+          categ: [] ,
+          state_p: false },
     reducers: {
         add: (state, action) => {
             state.panel.push(action.payload)
@@ -20,17 +17,36 @@ export const fonction = createSlice({
         categorique: (state, action) => {
             const categ = action.payload
             if (categ === "All") {
-                state.categorique = state.data
-                return
+                if((!state.state_p))
+               { state.categ = state.data
+                state.search = null
+                return}
+                else
+                {state.categ = state.panel
+                state.search = null
+                }
             } else if (categ == "Electronics") {
-                state.categorique = state.data.filter((elem) => elem.category === "electronics")
+                if(!state.state_p)
+                state.categ = state.data.filter((elem) => elem.category === "electronics")
+                else 
+                state.categ = state.panel.filter((elem) => elem.category === "electronics")
             } else if (categ == "Jewelery") {
-                state.categorique = state.data.filter((elem) => elem.category === "jewelery")
+                    if(!state.state_p)
+                state.categ = state.data.filter((elem) => elem.category === "jewelery")
+                else
+                state.categ = state.panel.filter((elem) => elem.category === "jewelery")
             } else if (categ == "Men's Clothing") {
-                state.categorique = state.data.filter((elem) => elem.category === "men's clothing")
+                if(!state.state_p)
+                state.categ = state.data.filter((elem) => elem.category === "men's clothing")
+               else
+                state.categ = state.panel.filter((elem) => elem.category === "men's clothing")
             } else if (categ == "Women's Clothing") {
-                state.categorique = state.data.filter((elem) => elem.category === "women's clothing")
+                if(!state.state_p)
+                state.categ = state.data.filter((elem) => elem.category === "women's clothing")
+                else
+                state.categ = state.panel.filter((elem) => elem.category === "women's clothing")
             }
+            state.search = null
         },
         search: (state, action) => {
             const term = action.payload?.toLowerCase() || ""
@@ -38,13 +54,26 @@ export const fonction = createSlice({
                 state.search = null
                 return
             }
-            state.search = state.categorique.filter((elem) => elem.title.toLowerCase().includes(term))
-        },
+            if (!state.state_p) {
+                state.search = state.categ.filter((elem) => elem.title.toLowerCase().includes(term))
+                return
+            }
+
+            const source = state.categ.length ? state.categ : state.panel
+            state.search = source.filter((elem) => elem.title.toLowerCase().includes(term))
+            },
         start:(state,action)=>{
+            state.state_p=false
             state.data=action.payload
+            state.categ=action.payload
+        },
+        start_panel:(state,action)=>{
+            state.state_p=true
+            state.search = null
+            state.categ = []
         }
     },
 })
 
-export const { add, categorique, search , start} = fonction.actions
+export const { add, categorique, search , start, start_panel} = fonction.actions
 export default fonction.reducer

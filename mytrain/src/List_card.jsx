@@ -1,19 +1,17 @@
 import React from 'react'
 import Card from './Card'
 import "./store.css"
-import { search } from './redux/action/Reducer'
 import { useSelector } from 'react-redux'
 const List_card = () => {
-   const  categorique=useSelector((state)=>state.fonction)
-   console.log(categorique)
-   const search=useSelector((state)=>state.fonction.search)
-   console.log(search)
-   const data= useSelector((state)=>state.fonction.data);
-   console.log(data)
+   const  categorique=useSelector((state)=>state.produit.categ)
+   const search=useSelector((state)=>state.produit.search)
+   const data= useSelector((state)=>state.produit.data);
+   const panel=useSelector((state)=>state.produit.panel)
+  const items = search ?? (categorique.length ? categorique : data)
 
   return (
     <div className='list_card'>
-        {data.map((elem)=><Card prod={elem}/>)}
+        {items.map((elem) => <Card key={elem.id} prod={elem} />)}
       
     </div>
   )

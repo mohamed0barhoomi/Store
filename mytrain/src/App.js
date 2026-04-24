@@ -8,6 +8,7 @@ import { Route, Routes } from 'react-router';
 import Contact from './Contact';
 import List_card from './List_card';
 import Navb_prod from './Navb_prod';
+import Panel from './Panel';
 
 function App() {
   const [data,setData]=useState([])
@@ -27,6 +28,10 @@ function App() {
           <Route path="/produit" element={<>
           <Navb_prod/>
           <List_card data={data} />
+          </>} />
+          <Route path='/panel' element={<>
+          <Navb_prod />
+          <Panel />
           </>} />
       </Routes>
       
